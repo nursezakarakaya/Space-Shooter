@@ -1,0 +1,41 @@
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+public class PlayerController : MonoBehaviour
+{
+    [SerializeField] float moveSpeed = 5.0f; //serializedfield dediğim zaman hem private kalıyor, hem de unity editöründe gözüküyor. public olursa hem private kalmaz hem de unity editöründe gözükür.
+    Vector2 moveInput;
+    Vector2 xBounds = new Vector2(-9.23f, 9.23f); //x ekseninde sınırları belirliyoruz.
+    Vector2 yBounds = new Vector2(-3.8f, 0f); //y ekseninde sınırları belirliyoruz. //neden f? float tipinde bir değer olduğunu belirtmek için f ekliyoruz. yoksa double tipinde olur ve hata verir.
+
+    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    void Start()
+    {
+        // this.transform.Translate(Vector3.right); //oyun başında karakteri hareket ettirir.
+        // ya da this.transform.Translate(new Vector3(1, 0, 0));
+        // this.transform.Translate(Vector3.right * -1); //sola hareket ettirir
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        // this.transform.Translate(Vector3.right * moveSpeed * Time.deltaTime); // oyun başladğı gibi hızlıca nesne ortadan kaybolur. bunun olmaması için time.deltaTime ile çarpıyoruz. Time.deltaTime, bir önceki frame ile bu frame arasındaki süreyi verir. Bu sayede nesne her frame'de aynı hızda hareket eder.
+        // Vector3 direction = new Vector3(moveInput.x, moveInput.y, 0f); //nesneyi x ve y ekseninde hareket ettirmek için direction vektörünü oluşturuyoruz. moveInput.x ve moveInput.y ile input değerlerini alıyoruz.
+        this.transform.Translate(moveInput * moveSpeed * Time.deltaTime); //nesneyi x ve y ekseninde hareket ettiriyoruz. moveInput.x ve moveInput.y ile input değerlerini alıyoruz. moveSpeed ile hızını ayarlıyoruz. Time.deltaTime ile frame rate bağımsız hale getiriyoruz.
+        ClampPosition(); //ClampPosition() fonksiyonunu çağırıyoruz. Bu fonksiyon nesnenin ekran alanının dışına çıkmamasını sağlıyor.
+    }
+    public void OnMove(InputValue value) //oyuncunun hareket inputunu alır. Unity arkaplanında bir input girildiğinde bu fonksiyon otomatik olarak çağırılır.
+    {
+        moveInput = value.Get<Vector2>(); //input değerleri x ve y ekseninde olduğu için Vector2 tipinde alıyoruz. moveInput değişkenine atıyoruz.
+        Debug.Log(moveInput); // Debug.Log(moveInput) ile input değerini konsola yazdırıyoruz.
+    }
+
+    //oyuncumun ekran alanının dışına çıkmamasını istiyorum. ne yapmam gerek?
+    void ClampPosition()
+    {
+        Vector3 p = transform.position; //nesnenin pozisyonunu alıyo.
+        p.x = Mathf.Clamp(p.x, xBounds.x, xBounds.y); //nesnenin x pozisyonunu sınırlıyoruz.
+        p.y = Mathf.Clamp(p.y, yBounds.x, yBounds.y); //nesnenin y pozisyonunu sınırlıyoruz.
+        transform.position = p;
+    }
+}
