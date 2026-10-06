@@ -5,6 +5,8 @@ using UnityEngine.InputSystem;
 public class PlayerController : MonoBehaviour
 {
     [SerializeField] float moveSpeed = 5.0f; //serializedfield dediğim zaman hem private kalıyor, hem de unity editöründe gözüküyor. public olursa hem private kalmaz hem de unity editöründe gözükür.
+    [SerializeField] float fireCooldown = 0.15f;
+    float nextFireTime = 0f; //ateş edebileceğim bir sonraki zamanı hesaplamak için, ateş ettiğimde şu anki zamanı alıyor ki bir sonraki zamanı hesaplayabilelim.
     Vector2 moveInput;
     Vector2 xBounds = new Vector2(-9.23f, 9.23f); //x ekseninde sınırları belirliyoruz.
     Vector2 yBounds = new Vector2(-3.8f, 0f); //y ekseninde sınırları belirliyoruz. //neden f? float tipinde bir değer olduğunu belirtmek için f ekliyoruz. yoksa double tipinde olur ve hata verir.
@@ -47,6 +49,13 @@ public class PlayerController : MonoBehaviour
     {
         Debug.Log("Fire!"); // Konsola yazdırıyoruz.
         // Vector3 pos = new Vector3(this.transform.position.x, this.transform.position.y + 1.0f, this.transform.position.z); // Oyuncunun pozisyonuna göre lazerin oyuncunun üstünde oluşmasını sağlıyoruz.
+        tryFire();
+    }
+
+    void tryFire()
+    {
+        if (Time.time < nextFireTime) return;
+        nextFireTime = Time.time + fireCooldown; //nextFireTime'ı güncelliyoruz. fireCooldown ile bir sonraki ateş etme zamanını belirliyoruz.
         Instantiate(laserPrefab, firePoint.position, firePoint.rotation); //Instantiate ile lazer prefabını oluşturuyoruz. pos ile lazerin pozisyonunu alıyoruz. Quaternion.identity ile rotasyonunu sıfırlıyoruz.
     }
 }

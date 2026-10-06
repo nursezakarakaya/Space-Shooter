@@ -542,6 +542,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
   moveSpeed: 15
+  fireCooldown: 0.25
   laserPrefab: {fileID: 3026692074529395083, guid: 79f634f95f732214993e94fb12fab3eb, type: 3}
   firePoint: {fileID: 523514269}
 --- !u!114 &1024331497
