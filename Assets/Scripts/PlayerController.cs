@@ -1,3 +1,4 @@
+
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -8,6 +9,8 @@ public class PlayerController : MonoBehaviour
     Vector2 xBounds = new Vector2(-9.23f, 9.23f); //x ekseninde sınırları belirliyoruz.
     Vector2 yBounds = new Vector2(-3.8f, 0f); //y ekseninde sınırları belirliyoruz. //neden f? float tipinde bir değer olduğunu belirtmek için f ekliyoruz. yoksa double tipinde olur ve hata verir.
 
+    [SerializeField] GameObject laserPrefab; //ateş ettiğimizde oluşturulacak lazer prefabını tutacak değişken.
+    [SerializeField] Transform firePoint; //ateş ettiğimizde lazerin oluşacağı nokta. Bu noktayı unity editöründe belirleyeceğiz.
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -37,5 +40,13 @@ public class PlayerController : MonoBehaviour
         p.x = Mathf.Clamp(p.x, xBounds.x, xBounds.y); //nesnenin x pozisyonunu sınırlıyoruz.
         p.y = Mathf.Clamp(p.y, yBounds.x, yBounds.y); //nesnenin y pozisyonunu sınırlıyoruz.
         transform.position = p;
+    }
+
+    //Ateş etmemizi sağlayacak fonksiyon. Oyuncunun ateş etme inputunu alır. Unity arkaplanında bir input girildiğinde bu fonksiyon otomatik olarak çağırılır.
+    public void OnFire(InputValue value)
+    {
+        Debug.Log("Fire!"); // Konsola yazdırıyoruz.
+        // Vector3 pos = new Vector3(this.transform.position.x, this.transform.position.y + 1.0f, this.transform.position.z); // Oyuncunun pozisyonuna göre lazerin oyuncunun üstünde oluşmasını sağlıyoruz.
+        Instantiate(laserPrefab, firePoint.position, firePoint.rotation); //Instantiate ile lazer prefabını oluşturuyoruz. pos ile lazerin pozisyonunu alıyoruz. Quaternion.identity ile rotasyonunu sıfırlıyoruz.
     }
 }
