@@ -10,7 +10,7 @@ public class PlayerController : MonoBehaviour
     Vector2 moveInput;
     Vector2 xBounds = new Vector2(-9.23f, 9.23f); //x ekseninde sınırları belirliyoruz.
     Vector2 yBounds = new Vector2(-3.8f, 0f); //y ekseninde sınırları belirliyoruz. //neden f? float tipinde bir değer olduğunu belirtmek için f ekliyoruz. yoksa double tipinde olur ve hata verir.
-
+    [SerializeField] int currentLives = 3; //oyuncunun can sayısı
     [SerializeField] GameObject laserPrefab; //ateş ettiğimizde oluşturulacak lazer prefabını tutacak değişken.
     [SerializeField] Transform firePoint; //ateş ettiğimizde lazerin oluşacağı nokta. Bu noktayı unity editöründe belirleyeceğiz.
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -47,7 +47,7 @@ public class PlayerController : MonoBehaviour
     //Ateş etmemizi sağlayacak fonksiyon. Oyuncunun ateş etme inputunu alır. Unity arkaplanında bir input girildiğinde bu fonksiyon otomatik olarak çağırılır.
     public void OnFire(InputValue value)
     {
-        Debug.Log("Fire!"); // Konsola yazdırıyoruz.
+        //Debug.Log("Fire!"); // Konsola yazdırıyoruz.
         // Vector3 pos = new Vector3(this.transform.position.x, this.transform.position.y + 1.0f, this.transform.position.z); // Oyuncunun pozisyonuna göre lazerin oyuncunun üstünde oluşmasını sağlıyoruz.
         tryFire();
     }
@@ -57,5 +57,16 @@ public class PlayerController : MonoBehaviour
         if (Time.time < nextFireTime) return;
         nextFireTime = Time.time + fireCooldown; //nextFireTime'ı güncelliyoruz. fireCooldown ile bir sonraki ateş etme zamanını belirliyoruz.
         Instantiate(laserPrefab, firePoint.position, firePoint.rotation); //Instantiate ile lazer prefabını oluşturuyoruz. pos ile lazerin pozisyonunu alıyoruz. Quaternion.identity ile rotasyonunu sıfırlıyoruz.
+    }
+
+    public void TakeDamage()
+    {
+        if(currentLives <= 0) return; //oyuncu zaten öldüyse alt satırları çalıştırmaz.
+        currentLives--;
+        Debug.Log("Player took damage! Current lives: " + currentLives);
+        if (currentLives <= 0)
+        {
+            Destroy(gameObject); //canı 0 olduğunda yok olur.
+        }
     }
 }
