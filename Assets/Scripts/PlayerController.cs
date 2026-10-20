@@ -66,7 +66,14 @@ public class PlayerController : MonoBehaviour
         Debug.Log("Player took damage! Current lives: " + currentLives);
         if (currentLives <= 0)
         {
+            SpawnManager_sc sm;
+            sm = GameObject.Find("SpawnManager").GetComponent<SpawnManager_sc>();
+
+            if(sm==null) Debug.LogError("PlayerController::TakeDamage sm is NULL");
+            else sm.OnPlayerDeath();
+
             Destroy(gameObject); //canı 0 olduğunda yok olur.
+            //Destroy'dan sonra o obje yok olacağından script de yok olur, o yüzden bundan sonra kod yazmamın anlamı yok. Çalışmayacaktır.
         }
     }
 }
