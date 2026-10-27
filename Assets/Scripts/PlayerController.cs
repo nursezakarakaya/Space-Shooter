@@ -6,6 +6,8 @@ public class PlayerController : MonoBehaviour
 {
     [SerializeField] float moveSpeed = 5.0f; //serializedfield dediğim zaman hem private kalıyor, hem de unity editöründe gözüküyor. public olursa hem private kalmaz hem de unity editöründe gözükür.
     [SerializeField] float fireCooldown = 0.15f;
+    [SerializeField] bool isTripleShot = false; //triple shot powerup'ı alıp almadığımızı tutacak değişken.
+    [SerializeField] GameObject tripleShotPrefab;
     float nextFireTime = 0f; //ateş edebileceğim bir sonraki zamanı hesaplamak için, ateş ettiğimde şu anki zamanı alıyor ki bir sonraki zamanı hesaplayabilelim.
     Vector2 moveInput;
     Vector2 xBounds = new Vector2(-9.23f, 9.23f); //x ekseninde sınırları belirliyoruz.
@@ -56,7 +58,15 @@ public class PlayerController : MonoBehaviour
     {
         if (Time.time < nextFireTime) return;
         nextFireTime = Time.time + fireCooldown; //nextFireTime'ı güncelliyoruz. fireCooldown ile bir sonraki ateş etme zamanını belirliyoruz.
-        Instantiate(laserPrefab, firePoint.position, firePoint.rotation); //Instantiate ile lazer prefabını oluşturuyoruz. pos ile lazerin pozisyonunu alıyoruz. Quaternion.identity ile rotasyonunu sıfırlıyoruz.
+        
+        if (isTripleShot)
+        {
+            Instantiate(tripleShotPrefab, this.transform.position, Quaternion.identity);
+        }
+        else
+        {
+            Instantiate(laserPrefab, firePoint.position, firePoint.rotation); //Instantiate ile lazer prefabını oluşturuyoruz. pos ile lazerin pozisyonunu alıyoruz. Quaternion.identity ile rotasyonunu sıfırlıyoruz.
+        }
     }
 
     public void TakeDamage()
