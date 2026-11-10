@@ -9,6 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1779962595086546648}
+  - component: {fileID: 448722324802420337}
   m_Layer: 0
   m_Name: Triple Laser
   m_TagString: Untagged
@@ -25,7 +26,7 @@ Transform:
   m_GameObject: {fileID: 6276847173823958320}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -1.46603, y: 0.91321, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -34,6 +35,20 @@ Transform:
   - {fileID: 4354369219482396874}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &448722324802420337
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6276847173823958320}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 626eea8ecd3ad334ca1b54bdbfe70a50, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LaserController
+  moveSpeed: 10
+  destroyY: 6.4
 --- !u!1001 &446487556387613076
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -44,7 +59,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 411476585914480824, guid: 79f634f95f732214993e94fb12fab3eb, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 2.26603
+      value: 0.8
       objectReference: {fileID: 0}
     - target: {fileID: 411476585914480824, guid: 79f634f95f732214993e94fb12fab3eb, type: 3}
       propertyPath: m_LocalPosition.y
@@ -106,7 +121,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 411476585914480824, guid: 79f634f95f732214993e94fb12fab3eb, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 1.46603
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 411476585914480824, guid: 79f634f95f732214993e94fb12fab3eb, type: 3}
       propertyPath: m_LocalPosition.y
@@ -168,7 +183,7 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 411476585914480824, guid: 79f634f95f732214993e94fb12fab3eb, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.66603
+      value: -0.8
       objectReference: {fileID: 0}
     - target: {fileID: 411476585914480824, guid: 79f634f95f732214993e94fb12fab3eb, type: 3}
       propertyPath: m_LocalPosition.y

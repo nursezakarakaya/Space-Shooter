@@ -12,13 +12,28 @@ public class BonusController : MonoBehaviour
 
     void Update()
     {
-        this.transform.Translate(Vector3.down * moveSpeed * Time.deltaTime); // Vector3.down bir birim aşağı hareket ettirir.
+        this.transform.Translate(Vector3.down * moveSpeed * Time.deltaTime);
         HandleBottomBoundary();
+    }
+
+    void OnTriggerEnter2D(Collider2D other)
+    {
+        if (other.CompareTag("Player"))
+        {
+            //triple shot etkinleştir
+            PlayerController pc;
+            pc = other.transform.GetComponent<PlayerController>();
+            if (pc != null)
+            {
+                pc.enableTripleShot();
+            }
+            
+            Destroy(this.gameObject);
+        }
     }
 
     void HandleBottomBoundary()
     {
-        // Artık SpawnManager olduğu için alt sınırdan çıkan düşman silinmeli
         if (this.transform.position.y < bottomY)
         {
             Destroy(this.gameObject);

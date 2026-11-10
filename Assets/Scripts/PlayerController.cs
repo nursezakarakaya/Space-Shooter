@@ -1,11 +1,13 @@
 
 using UnityEngine;
 using UnityEngine.InputSystem;
+using System.Collections;
 
 public class PlayerController : MonoBehaviour
 {
     [SerializeField] float moveSpeed = 5.0f; //serializedfield dediğim zaman hem private kalıyor, hem de unity editöründe gözüküyor. public olursa hem private kalmaz hem de unity editöründe gözükür.
     [SerializeField] float fireCooldown = 0.15f;
+    [SerializeField] int BonusDisableWaitTime = 5;
     [SerializeField] bool isTripleShot = false; //triple shot powerup'ı alıp almadığımızı tutacak değişken.
     [SerializeField] GameObject tripleShotPrefab;
     float nextFireTime = 0f; //ateş edebileceğim bir sonraki zamanı hesaplamak için, ateş ettiğimde şu anki zamanı alıyor ki bir sonraki zamanı hesaplayabilelim.
@@ -61,7 +63,7 @@ public class PlayerController : MonoBehaviour
         
         if (isTripleShot)
         {
-            Instantiate(tripleShotPrefab, this.transform.position, Quaternion.identity);
+            Instantiate(tripleShotPrefab, firePoint.position, firePoint.rotation);
         }
         else
         {
@@ -85,5 +87,18 @@ public class PlayerController : MonoBehaviour
             Destroy(gameObject); //canı 0 olduğunda yok olur.
             //Destroy'dan sonra o obje yok olacağından script de yok olur, o yüzden bundan sonra kod yazmamın anlamı yok. Çalışmayacaktır.
         }
+    }
+
+    public void enableTripleShot()
+    {
+        isTripleShot = true;
+        //bu durum geçici olmalı ve x saniye sonra iptal edilmeli.
+        StartCoroutine(DisableTripleShotRoutine());
+    }
+
+    IEnumerator DisableTripleShotRoutine()
+    {
+        yield return new WaitForSeconds(BonusDisableWaitTime);
+        isTripleShot = false;
     }
 }

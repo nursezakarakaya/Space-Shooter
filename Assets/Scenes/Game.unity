@@ -416,6 +416,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::PlayerController
   moveSpeed: 10
   fireCooldown: 0.15
+  BonusDisableWaitTime: 5
   isTripleShot: 0
   tripleShotPrefab: {fileID: 6276847173823958320, guid: e38a9bfc4aea38843b144c08ee17d1d4, type: 3}
   currentLives: 3
@@ -499,8 +500,10 @@ MonoBehaviour:
   enemyContainer: {fileID: 269041750}
   enemyPrefabs:
   - {fileID: 8131730825284451353, guid: 4b2cdc8c1726a6d488e0891fcb9c5cde, type: 3}
+  tripleShotBonusPrefab: {fileID: 7808801567239800798, guid: 75d35b065518aaa4c87eb7c5c447e36e, type: 3}
   spawnY: 7.5
   timeRange: {x: 1, y: 2}
+  bonusWaitTime: 10
 --- !u!4 &805059647
 Transform:
   m_ObjectHideFlags: 0
