@@ -5,7 +5,7 @@ public class SpawnManager_sc : MonoBehaviour
 {
     [SerializeField] GameObject enemyContainer; // Düşmanların spawn edileceği boş GameObjecti buraya da tanımladım
     [SerializeField] GameObject[] enemyPrefabs; //dizi yaptıgım için birden fazla düşman prefabı ekleyebiliyorum :O
-    [SerializeField] GameObject tripleShotBonusPrefab; 
+    [SerializeField] GameObject[] bonusPrefabs; 
     Vector2 spawnRangeX = new Vector2(-9.4f, 9.4f);
     [SerializeField] float spawnY = 7.5f;
     [SerializeField] Vector2 timeRange = new Vector2(1.0f, 2.0f); // Düşmanların kaç saniyede bir doğacağını belirler
@@ -32,9 +32,9 @@ public class SpawnManager_sc : MonoBehaviour
     {
         while (GameObject.FindWithTag("Player") != null)
         {
-            Vector3 position = new Vector3(Random.Range(spawnRangeX.x, spawnRangeX.y), spawnY, 0);
-            Instantiate(tripleShotBonusPrefab, position, Quaternion.identity);
             yield return new WaitForSeconds(bonusWaitTime);
+            Vector3 position = new Vector3(Random.Range(spawnRangeX.x, spawnRangeX.y), spawnY, 0);
+            GameObject newBonus = Instantiate(bonusPrefabs[Random.Range(0, bonusPrefabs.Length)], position, Quaternion.identity);
         }
     }
 

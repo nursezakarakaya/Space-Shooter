@@ -4,11 +4,7 @@ public class BonusController : MonoBehaviour
 {
     [SerializeField] float moveSpeed = 4.0f;
     [SerializeField] float bottomY = -5.5f;
-
-    void Start()
-    {
-        
-    }
+    [SerializeField] int bonusID; // 0: Triple Shot, 1: Speed Boost, 2: Shield
 
     void Update()
     {
@@ -19,13 +15,15 @@ public class BonusController : MonoBehaviour
     void OnTriggerEnter2D(Collider2D other)
     {
         if (other.CompareTag("Player"))
-        {
-            //triple shot etkinleştir
+        {            
             PlayerController pc;
             pc = other.transform.GetComponent<PlayerController>();
+
+            //triple shot etkinleştir
             if (pc != null)
             {
-                pc.enableTripleShot();
+                if(bonusID == 0)      pc.enableTripleShot();
+                else if(bonusID == 1) pc.enableSpeedBoost();
             }
             
             Destroy(this.gameObject);

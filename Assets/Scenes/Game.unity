@@ -500,9 +500,11 @@ MonoBehaviour:
   enemyContainer: {fileID: 269041750}
   enemyPrefabs:
   - {fileID: 8131730825284451353, guid: 4b2cdc8c1726a6d488e0891fcb9c5cde, type: 3}
-  tripleShotBonusPrefab: {fileID: 7808801567239800798, guid: 75d35b065518aaa4c87eb7c5c447e36e, type: 3}
+  bonusPrefabs:
+  - {fileID: 7808801567239800798, guid: 75d35b065518aaa4c87eb7c5c447e36e, type: 3}
+  - {fileID: 1954075875588923421, guid: 22ca9079c243237438666168b0627f30, type: 3}
   spawnY: 7.5
-  timeRange: {x: 1, y: 2}
+  timeRange: {x: 0.5, y: 1.5}
   bonusWaitTime: 10
 --- !u!4 &805059647
 Transform:

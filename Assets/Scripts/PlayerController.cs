@@ -6,6 +6,7 @@ using System.Collections;
 public class PlayerController : MonoBehaviour
 {
     [SerializeField] float moveSpeed = 5.0f; //serializedfield dediğim zaman hem private kalıyor, hem de unity editöründe gözüküyor. public olursa hem private kalmaz hem de unity editöründe gözükür.
+    float speedMultiplier = 2.0f; //hız çarpanı
     [SerializeField] float fireCooldown = 0.15f;
     [SerializeField] int BonusDisableWaitTime = 5;
     [SerializeField] bool isTripleShot = false; //triple shot powerup'ı alıp almadığımızı tutacak değişken.
@@ -93,12 +94,19 @@ public class PlayerController : MonoBehaviour
     {
         isTripleShot = true;
         //bu durum geçici olmalı ve x saniye sonra iptal edilmeli.
-        StartCoroutine(DisableTripleShotRoutine());
+        StartCoroutine(DisableBonusRoutine());
     }
 
-    IEnumerator DisableTripleShotRoutine()
+    public void enableSpeedBoost()
+    {
+        moveSpeed *= speedMultiplier; //2 ile çarptı
+        StartCoroutine(DisableBonusRoutine());
+    }
+
+    IEnumerator DisableBonusRoutine()
     {
         yield return new WaitForSeconds(BonusDisableWaitTime);
-        isTripleShot = false;
+        if(isTripleShot) isTripleShot = false;
+        else if(moveSpeed > 10f) moveSpeed /= speedMultiplier; //yine speedMultiplier'a bölerek eski hıza geliyoruz
     }
 }

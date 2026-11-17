@@ -153,7 +153,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0237bcd07416a5b4e8179e376b866c83, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BonusController
-  moveSpeed: 4
+  moveSpeed: 3
   bottomY: -5.5
 --- !u!50 &6483232779727343721
 Rigidbody2D:
