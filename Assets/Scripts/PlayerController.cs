@@ -9,7 +9,9 @@ public class PlayerController : MonoBehaviour
     float speedMultiplier = 2.0f; //hız çarpanı
     [SerializeField] float fireCooldown = 0.15f;
     [SerializeField] int BonusDisableWaitTime = 5;
-    [SerializeField] bool isTripleShot = false; //triple shot powerup'ı alıp almadığımızı tutacak değişken.
+    bool isTripleShot = false; //triple shot powerup'ı alıp almadığımızı tutacak değişken.
+    bool isShieldActive = false;
+    [SerializeField] GameObject shieldVisual; //kalkanın görselleştirileceği gameobject
     [SerializeField] GameObject tripleShotPrefab;
     float nextFireTime = 0f; //ateş edebileceğim bir sonraki zamanı hesaplamak için, ateş ettiğimde şu anki zamanı alıyor ki bir sonraki zamanı hesaplayabilelim.
     Vector2 moveInput;
@@ -19,11 +21,15 @@ public class PlayerController : MonoBehaviour
     [SerializeField] GameObject laserPrefab; //ateş ettiğimizde oluşturulacak lazer prefabını tutacak değişken.
     [SerializeField] Transform firePoint; //ateş ettiğimizde lazerin oluşacağı nokta. Bu noktayı unity editöründe belirleyeceğiz.
     // Start is called once before the first execution of Update after the MonoBehaviour is created
+    [SerializeField] int score = 0; //oyuncunun skorunu tutacak değişken
+    UIManager_sc uim;
     void Start()
     {
         // this.transform.Translate(Vector3.right); //oyun başında karakteri hareket ettirir.
         // ya da this.transform.Translate(new Vector3(1, 0, 0));
         // this.transform.Translate(Vector3.right * -1); //sola hareket ettirir
+        uim = GameObject.Find("Canvas").GetComponent<UIManager_sc>();
+        if (uim == null) Debug.LogError("PlayerController::Start uim is NULL"); 
     }
 
     // Update is called once per frame
@@ -74,9 +80,18 @@ public class PlayerController : MonoBehaviour
 
     public void TakeDamage()
     {
-        if(currentLives <= 0) return; //oyuncu zaten öldüyse alt satırları çalıştırmaz.
-        currentLives--;
-        Debug.Log("Player took damage! Current lives: " + currentLives);
+        if(currentLives <= 0) return; //oyuncu zaten öldüyse veya kalkan etkinsealt satırları çalıştırmaz.
+        if (!isShieldActive) //kalkan etkin değilse
+        {
+            currentLives--;
+            Debug.Log("Player took damage! Current lives: " + currentLives);
+        }
+        else 
+        {
+            isShieldActive = false; //kalkan akstifse ve hasar aldıysa kalkanı öldür
+            shieldVisual.SetActive(false); //kalkan görseli gitcek
+        }
+
         if (currentLives <= 0)
         {
             SpawnManager_sc sm;
@@ -103,10 +118,30 @@ public class PlayerController : MonoBehaviour
         StartCoroutine(DisableBonusRoutine());
     }
 
+    public void enableShield()
+    {
+        //shield etkinleştir
+        isShieldActive = true;
+        Debug.Log("Shield enabled!");
+        shieldVisual.SetActive(true); //kalkan görselleştiriliyor
+        StartCoroutine(DisableBonusRoutine());
+    }
+
     IEnumerator DisableBonusRoutine()
     {
         yield return new WaitForSeconds(BonusDisableWaitTime);
         if(isTripleShot) isTripleShot = false;
         else if(moveSpeed > 10f) moveSpeed /= speedMultiplier; //yine speedMultiplier'a bölerek eski hıza geliyoruz
+        else if(isShieldActive) {
+            isShieldActive = false;
+            shieldVisual.SetActive(false);
+        }
+    }
+
+    public void AddScore(int score)
+    {
+        this.score += score;
+        if (uim != null)
+            uim.updateScoreTMP(this.score);
     }
 }

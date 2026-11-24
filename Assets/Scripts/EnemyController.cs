@@ -6,8 +6,13 @@ public class EnemyController : MonoBehaviour
     // [SerializeField] Vector2 spawnRangeX = new Vector2(-9.4f, 9.4f); //bir random fonksiyonu verirkenverdiğimiz aralık
     [SerializeField] float bottomY = -5.5f;
     // [SerializeField] float respawnY = 7.5f;
+    PlayerController pc;
+    int hitpoints = 10;
 
-    // Update is called once per frame
+    void Start()
+    {
+        pc = GameObject.Find("Player").GetComponent<PlayerController>();
+    }
     void Update()
     {
         this.transform.Translate(Vector3.down * moveSpeed * Time.deltaTime); // Vector3.down bir birim aşağı hareket ettirir.
@@ -39,14 +44,16 @@ public class EnemyController : MonoBehaviour
         if(other.CompareTag("Player"))
         {
             //damage player and destroy self
-            Debug.Log("Enemy hit player!");
-            PlayerController pController = other.GetComponent<PlayerController>();
-            pController.TakeDamage();
+            //PlayerController pc = other.GetComponent<PlayerController>();
+            pc.TakeDamage();
             Destroy(this.gameObject);
         }
         else if(other.CompareTag("Laser"))
         {
-            Debug.Log("Enemy hit with laser!");
+            if (pc != null)
+            {
+                pc.AddScore(hitpoints); //skor ekle
+            }
             Destroy(other.gameObject); //lazeri de yok ediyoz
             Destroy(gameObject);
         }

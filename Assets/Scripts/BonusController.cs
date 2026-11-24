@@ -24,6 +24,7 @@ public class BonusController : MonoBehaviour
             {
                 if(bonusID == 0)      pc.enableTripleShot();
                 else if(bonusID == 1) pc.enableSpeedBoost();
+                else if(bonusID == 2) pc.enableShield();
             }
             
             Destroy(this.gameObject);
