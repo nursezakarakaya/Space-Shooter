@@ -85,6 +85,7 @@ public class PlayerController : MonoBehaviour
         {
             currentLives--;
             Debug.Log("Player took damage! Current lives: " + currentLives);
+            uim.updateLives(currentLives); //can barını güncelleme
         }
         else 
         {
