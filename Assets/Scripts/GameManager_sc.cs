@@ -6,27 +6,42 @@ public class GameManager_sc : MonoBehaviour
 {
     bool isGameOver = false;
     [SerializeField] InputActionReference restartAction;
-    void Start()
+
+    private void OnEnable()
     {
+        if (restartAction == null || restartAction.action == null)
+        {
+            Debug.LogError("Restart action tanımlanmamış!");
+            return;
+        }
         
+        restartAction.action.performed += HandleRestart;
     }
 
-    // Update is called once per frame
-    void Update()
+    private void OnDisable()
     {
-            
-    }
-
-    public void onRestart()
-    {
-        //Eğer oyun bitmişse ve R tuşuna basılmışsa oyunu tekrar başlat.
-        //game sahnesini load et
-        if (isGameOver) SceneManager.LoadScene("Game");
-        
+        if (restartAction == null || restartAction.action == null) return;     
+        restartAction.action.performed -= HandleRestart;
     }
 
     public void GameOver()
     {
         isGameOver = true;
+    }
+
+    private void HandleRestart(InputAction.CallbackContext context)
+    {
+        onRestart();
+    }
+
+    public void onRestart()
+    {
+        Debug.Log("R tuşu algılandı");
+
+        if (isGameOver)
+        {
+            Debug.Log("Sahne yeniden yükleniyor.");
+            SceneManager.LoadScene("Game");
+        }
     }
 }

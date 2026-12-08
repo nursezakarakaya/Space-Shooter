@@ -9,9 +9,16 @@ public class EnemyController : MonoBehaviour
     PlayerController pc;
     int hitpoints = 10;
 
+    Animator anim;
+
     void Start()
     {
         pc = GameObject.Find("Player").GetComponent<PlayerController>();
+        anim = GetComponent<Animator>();
+        if (anim == null)
+        {
+            Debug.LogError("EnemyController::Start anim is null.");
+        }
     }
     void Update()
     {
@@ -54,8 +61,11 @@ public class EnemyController : MonoBehaviour
             {
                 pc.AddScore(hitpoints); //skor ekle
             }
+
+            anim.SetTrigger("OnEnemyDeath"); //animasyon tetiklenir
+            moveSpeed = 0;
             Destroy(other.gameObject); //lazeri de yok ediyoz
-            Destroy(gameObject);
+            Destroy(gameObject, 2.8f);
         }
     }
 }
