@@ -10,10 +10,12 @@ public class EnemyController : MonoBehaviour
     int hitpoints = 10;
 
     Animator anim;
+    AudioSource audioSource;
 
     void Start()
     {
         pc = GameObject.Find("Player").GetComponent<PlayerController>();
+        audioSource = GetComponent<AudioSource>();
         anim = GetComponent<Animator>();
         if (anim == null)
         {
@@ -52,8 +54,12 @@ public class EnemyController : MonoBehaviour
         {
             //damage player and destroy self
             //PlayerController pc = other.GetComponent<PlayerController>();
+            GetComponent<Collider2D>().enabled = false; // Collider'ı kapatarak tekrar çarpışmayı ve sesin tekrar çalmasını engelliyoruz
             pc.TakeDamage();
-            Destroy(this.gameObject);
+            audioSource.Play();
+            moveSpeed = 0;
+            anim.SetTrigger("OnEnemyDeath"); //animasyon tetiklenir
+            Destroy(this.gameObject, 1.5f);
         }
         else if(other.CompareTag("Laser"))
         {
@@ -62,10 +68,12 @@ public class EnemyController : MonoBehaviour
                 pc.AddScore(hitpoints); //skor ekle
             }
 
+            GetComponent<Collider2D>().enabled = false; // Collider'ı kapatarak tekrar çarpışmayı ve sesin tekrar çalmasını engelliyoruz
             anim.SetTrigger("OnEnemyDeath"); //animasyon tetiklenir
             moveSpeed = 0;
             Destroy(other.gameObject); //lazeri de yok ediyoz
-            Destroy(gameObject, 2.8f);
+            audioSource.Play();
+            Destroy(gameObject, 1.5f);
         }
     }
 }

@@ -23,6 +23,10 @@ public class PlayerController : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     [SerializeField] int score = 0; //oyuncunun skorunu tutacak değişken
     UIManager_sc uim;
+    [SerializeField] AudioClip laserSoundClip;
+    AudioSource audioSource;
+    [SerializeField] GameObject rightEngine, leftEngine;
+    
     void Start()
     {
         // this.transform.Translate(Vector3.right); //oyun başında karakteri hareket ettirir.
@@ -30,6 +34,9 @@ public class PlayerController : MonoBehaviour
         // this.transform.Translate(Vector3.right * -1); //sola hareket ettirir
         uim = GameObject.Find("Canvas").GetComponent<UIManager_sc>();
         if (uim == null) Debug.LogError("PlayerController::Start uim is NULL"); 
+        audioSource = GetComponent<AudioSource>();
+        if (audioSource == null) Debug.LogError("PlayerController::Start audioSource is NULL");
+        else audioSource.clip = laserSoundClip;
     }
 
     // Update is called once per frame
@@ -76,6 +83,7 @@ public class PlayerController : MonoBehaviour
         {
             Instantiate(laserPrefab, firePoint.position, firePoint.rotation); //Instantiate ile lazer prefabını oluşturuyoruz. pos ile lazerin pozisyonunu alıyoruz. Quaternion.identity ile rotasyonunu sıfırlıyoruz.
         }
+        audioSource.Play();
     }
 
     public void TakeDamage()
@@ -84,6 +92,9 @@ public class PlayerController : MonoBehaviour
         if (!isShieldActive) //kalkan etkin değilse
         {
             currentLives--;
+            if(currentLives == 2) rightEngine.SetActive(true);
+            else if(currentLives == 1) leftEngine.SetActive(true);
+            
             Debug.Log("Player took damage! Current lives: " + currentLives);
             uim.updateLives(currentLives); //can barını güncelleme
         }

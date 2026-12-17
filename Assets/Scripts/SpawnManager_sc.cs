@@ -10,15 +10,15 @@ public class SpawnManager_sc : MonoBehaviour
     [SerializeField] float spawnY = 7.5f;
     [SerializeField] Vector2 timeRange = new Vector2(1.0f, 2.0f); // Düşmanların kaç saniyede bir doğacağını belirler
     [SerializeField] int bonusWaitTime = 10;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        StartCoroutine(SpawnEnemyRoutine()); //Coroutine, bir fonksiyonun belirli bir süre boyunca çalışmasını sağlar. Bu sayede spawn işlemini sürekli olarak yapabiliriz.
-        StartCoroutine(SpawnBonusRoutine());
+        //StartCoroutine(SpawnEnemyRoutine()); //Coroutine, bir fonksiyonun belirli bir süre boyunca çalışmasını sağlar. Bu sayede spawn işlemini sürekli olarak yapabiliriz.
+        //StartCoroutine(SpawnBonusRoutine());
     }
 
     IEnumerator SpawnEnemyRoutine()
     {
+        yield return new WaitForSeconds(3.0f);
         while (GameObject.FindWithTag("Player") != null)
         {
             Vector3 position = new Vector3(Random.Range(spawnRangeX.x, spawnRangeX.y), spawnY, 0);
@@ -30,6 +30,7 @@ public class SpawnManager_sc : MonoBehaviour
 
     IEnumerator SpawnBonusRoutine()
     {
+        yield return new WaitForSeconds(10.0f);
         while (GameObject.FindWithTag("Player") != null)
         {
             yield return new WaitForSeconds(bonusWaitTime);
@@ -40,5 +41,11 @@ public class SpawnManager_sc : MonoBehaviour
 
     public void OnPlayerDeath()
     {
+    }
+
+    public void StartSpawning()
+    {
+        StartCoroutine(SpawnEnemyRoutine());
+        StartCoroutine(SpawnBonusRoutine());
     }
 }
